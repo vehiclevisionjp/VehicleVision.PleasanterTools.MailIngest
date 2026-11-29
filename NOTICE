@@ -17,26 +17,26 @@ https://github.com/Implem/Implem.Pleasanter
 サブモジュール内の LICENSE を参照。成果物には含めない。
 
 サードパーティソフトウェア（配布物に含む）。参照日 2026-11-02。名称 / バージョン / ライセンス / 入手元
-  VehicleVision.PleasanterTools.Core.Cli 0.3.0 / AGPL-3.0-or-later または商用（自社。Core リポジトリ） / https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.Core
+  VehicleVision.PleasanterTools.Core.Cli 0.4.0 / AGPL-3.0-or-later または商用（自社。Core リポジトリ） / https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.Core
     （CLI の共通部品。引数の解析・ヘルプ・出力・終了コード・補完。Core.Contracts に依存する）
-  VehicleVision.PleasanterTools.Core.Contracts 0.3.0 / AGPL-3.0-or-later または商用（自社。Core リポジトリ） / https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.Core
+  VehicleVision.PleasanterTools.Core.Contracts 0.4.0 / AGPL-3.0-or-later または商用（自社。Core リポジトリ） / https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.Core
     （製品群で共通の名前と値。環境変数の名前・終了コード・JSON の項目名）
-  VehicleVision.PleasanterTools.Core.Data 0.3.0 / AGPL-3.0-or-later または商用（自社。Core リポジトリ） / https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.Core
+  VehicleVision.PleasanterTools.Core.Data 0.4.0 / AGPL-3.0-or-later または商用（自社。Core リポジトリ） / https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.Core
     （DB の基盤。接続・DbTime・マイグレーションと排他・SqlDialect の汎用部分。下の Dapper・FluentMigrator・DB ドライバは、これが推移的に伴う。IBM Db2・Firebird のドライバは伴わない）
-  Dapper 2.1.89 / Apache-2.0 / https://www.nuget.org/packages/Dapper
+  Dapper 2.1.100 / Apache-2.0 / https://www.nuget.org/packages/Dapper
   FluentMigrator 8.0.1 ほか FluentMigrator.Runner.Core・Runner.SQLite・Runner.SqlServer・Runner.Postgres・Runner.MySql など FluentMigrator.* 8.0.1 / Apache-2.0 / https://www.nuget.org/packages/FluentMigrator
-  Microsoft.Data.Sqlite 10.0.14 / MIT / https://www.nuget.org/packages/Microsoft.Data.Sqlite/10.0.14
-    （Apache-2.0 の SQLitePCLRaw 2.1.13 と、パブリックドメインの SQLite を推移的に伴う）
-  Microsoft.Data.SqlClient 7.1.1 / MIT / https://www.nuget.org/packages/Microsoft.Data.SqlClient
-  Microsoft.Data.SqlClient.SNI.runtime 7.1.0 / Microsoft Software License Terms（MICROSOFT.DATA.SQLCLIENT.SNI LIBRARY。**MIT・BSD・Apache-2.0 ではない独自の許諾**） / https://www.nuget.org/packages/Microsoft.Data.SqlClient.SNI.runtime/7.1.0
-    （Microsoft.Data.SqlClient が推移的に伴う、Windows 向けのネイティブ SNI。パッケージ内の LICENSE.txt、参照日 2026-11-02。
+  Microsoft.Data.Sqlite 11.0.0 / MIT / https://www.nuget.org/packages/Microsoft.Data.Sqlite/11.0.0
+    （Apache-2.0 の SQLitePCLRaw 3.0.5 と、パブリックドメインの SQLite〔NuGet パッケージ SQLite 3.53.4。SourceGear 製のネイティブのビルド。LICENSE.txt が Public Domain〕を推移的に伴う。参照日 2026-11-29）
+  Microsoft.Data.SqlClient 8.0.0 / MIT / https://www.nuget.org/packages/Microsoft.Data.SqlClient
+  Microsoft.Data.SqlClient.SNI.runtime 8.0.0 / Microsoft Software License Terms（MICROSOFT.DATA.SQLCLIENT.SNI LIBRARY。**MIT・BSD・Apache-2.0 ではない独自の許諾**） / https://www.nuget.org/packages/Microsoft.Data.SqlClient.SNI.runtime/8.0.0
+    （Microsoft.Data.SqlClient が推移的に伴う、Windows 向けのネイティブ SNI。パッケージ内の LICENSE.txt、参照日 2026-11-29。8.0.0 の LICENSE.txt も、下の条件（アプリの一部としてのみ頒布・同程度の条件への同意・Microsoft の補償・逆コンパイルの禁止など）と一致することを確認した。
       **再頒布の条件**: アプリの一部としてのみ頒布する（単体で頒布しない）／頒布先に、逆コンパイルの禁止・著作権表示の保全・
       単体での再配布の禁止・保証の否認・責任の制限・輸出規制の遵守など、この許諾と同程度に守る条件へ同意させる／
       アプリの頒布・利用に関する請求から Microsoft を補償する（改変していない SNI だけに基づく請求を除く）。
       **2026-10-30 の決定**: 条件を明記したうえで許容し、「依存は寛容ライセンスに限る」の例外として扱う。
       上の条件は、LICENSING.md（例外の節）と LICENSE-COMMERCIAL.md（頒布先に守っていただく条件）へ反映した）
-  Npgsql 10.0.3 / PostgreSQL License（BSD 系の寛容ライセンス） / https://www.nuget.org/packages/Npgsql
-  MySqlConnector 2.6.2 / MIT / https://www.nuget.org/packages/MySqlConnector
+  Npgsql 11.0.0 / PostgreSQL License（BSD 系の寛容ライセンス） / https://www.nuget.org/packages/Npgsql
+  MySqlConnector 3.0.0 / MIT / https://www.nuget.org/packages/MySqlConnector
   MimeKit 5.0.0 / MIT / https://github.com/jstedfast/MimeKit
     （受信メールの MIME 解析。一次情報: nuget.org の nuspec が license expression MIT、参照日 2026-11-02。5.0.0 で MimeKit.Core・MimeKit.Cryptography に分かれた。推移的で、どちらも nuspec が MIT、参照日 2026-11-16）
   MailKit 5.0.0 / MIT / https://github.com/jstedfast/MailKit
@@ -44,7 +44,7 @@ https://github.com/Implem/Implem.Pleasanter
   BouncyCastle.Cryptography 2.7.0 / MIT / https://github.com/bcgit/bc-csharp
     （MimeKit が推移的に伴う。nuspec が license expression MIT、参照日 2026-11-02）
   VehicleVision.PleasanterTools.DotNetClient 0.5.0 / LGPL-3.0-or-later OR AGPL-3.0-or-later OR 商用（自社。Pleasanter の Web API クライアント。https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.DotNetClient ）
-  Microsoft.IdentityModel.* 8.16.0、Microsoft.Extensions.* 8.0.0〜10.0.14、ほか Microsoft の System.* / MIT（推移的。実際の版は packages.lock.json）
+  Microsoft.Extensions.* 8.0.0〜11.0.0、ほか Microsoft の System.* / MIT（推移的。実際の版は packages.lock.json）
 
 テスト用の外部ツール（依存ではなく、配布物に含まない）:
 GreenMail / Apache-2.0 / https://github.com/greenmail-mail-test/greenmail（受信の統合試験用の Docker イメージ greenmail/standalone。CI では使わない）
@@ -61,7 +61,7 @@ NuGet では PackageLicenseFile で LICENSING.md を表示する（SPDX の式�
 VehicleVision.PleasanterTools の各ツールが組み込む場合は、呼び出し元と一体として扱う（LICENSING.md の「例外: 当社の共通部品 DotNetClient」）。
 
 テスト用の直接依存（配布物には含めない）:
-VehicleVision.PleasanterTools.Core.Cli.Testing 0.3.0 — AGPL-3.0-or-later または商用（自社。CLI の共通仕様の契約テスト。Core リポジトリ）
+VehicleVision.PleasanterTools.Core.Cli.Testing 0.4.0 — AGPL-3.0-or-later または商用（自社。CLI の共通仕様の契約テスト。Core リポジトリ）
 https://github.com/vehiclevisionjp/VehicleVision.PleasanterTools.Core
 Microsoft.NET.Test.Sdk — MIT
 https://github.com/microsoft/vstest/blob/main/LICENSE
