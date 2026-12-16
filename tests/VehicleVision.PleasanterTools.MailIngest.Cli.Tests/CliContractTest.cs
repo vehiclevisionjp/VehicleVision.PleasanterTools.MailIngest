@@ -96,6 +96,24 @@ public sealed class CliContractTest : CliContractTests, IDisposable
         return env;
     }
 
+    [Fact]
+    public async Task run_は空白だけの_API_キーを設定の誤りにして接続しない()
+    {
+        // DotNetClient 0.6.0 以降は、空白だけの API キーを通信の時点で ArgumentException にする。その前に設定の誤りとして止める
+        await MigrateAsync("run-blank-key.db");
+        var config = WriteFile("blank-key.json", ValidConfig);
+        var env = RunEnvironment("run-blank-key.db");
+        env["MAILINGEST_TEST_API_KEY"] = "   ";
+        var output = new StringWriter();
+        var error = new StringWriter();
+
+        var code = await CliApp.RunAsync(["run", "--config", config], output, error, key => env.GetValueOrDefault(key), CancellationToken.None);
+
+        Assert.Equal(2, code);
+        Assert.Contains("MAILINGEST_TEST_API_KEY", error.ToString(), StringComparison.Ordinal);
+        Assert.Contains("white space", error.ToString(), StringComparison.Ordinal);
+    }
+
     private async Task MigrateAsync(string name)
     {
         var env = DatabaseEnvironment(name);
