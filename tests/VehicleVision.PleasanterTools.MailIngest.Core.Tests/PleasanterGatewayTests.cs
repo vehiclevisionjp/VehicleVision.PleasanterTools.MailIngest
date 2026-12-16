@@ -467,6 +467,21 @@ public sealed class PleasanterGatewayTests
             name => name == "VVPT_PLEASANTER_BASE_URL" ? "https://example.invalid" : null));
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void 空か空白だけの_API_キーは_UsageException(string apiKey)
+    {
+        var ex = Assert.Throws<UsageException>(() => PleasanterEnvironment.FromEnvironment(name => name switch
+        {
+            "VVPT_PLEASANTER_BASE_URL" => "https://example.invalid",
+            "VVPT_PLEASANTER_API_KEY" => apiKey,
+            _ => null,
+        }));
+
+        Assert.Contains("VVPT_PLEASANTER_API_KEY", ex.Message, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void API_キーはファイルからも読め_両方の指定は_UsageException()
     {

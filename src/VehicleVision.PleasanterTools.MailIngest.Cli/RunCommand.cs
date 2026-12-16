@@ -82,6 +82,13 @@ internal static class RunCommand
         try
         {
             apiKey = SecretResolver.Resolve(config.Pleasanter.ApiKeyEnvironmentVariable, environment);
+
+            // DotNetClient 0.6.0 以降は、空白だけの API キーを通信の時点で ArgumentException にする。ここで設定の誤りとして止める
+            if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                throw new SecretResolutionException(
+                    $"The value of {config.Pleasanter.ApiKeyEnvironmentVariable} (or its _FILE variable) contains only white space.");
+            }
         }
         catch (SecretResolutionException ex)
         {

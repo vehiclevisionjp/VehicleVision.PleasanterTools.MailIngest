@@ -30,8 +30,13 @@ public static class PleasanterEnvironment
             throw new UsageException($"Set {PleasanterEnvironmentNames.BaseUrl}.");
         }
 
-        var apiKey = PleasanterApiKey.Resolve(getVariable)
-            ?? throw new UsageException($"Set {PleasanterEnvironmentNames.ApiKey} or {PleasanterEnvironmentNames.ApiKeyFile}.");
+        // 空白だけの値も未設定として扱う（DotNetClient 0.6.0 以降は、空白だけの API キーを通信の時点で ArgumentException にするため、ここで止める）
+        var apiKey = PleasanterApiKey.Resolve(getVariable);
+        if (string.IsNullOrWhiteSpace(apiKey))
+        {
+            throw new UsageException($"Set {PleasanterEnvironmentNames.ApiKey} or {PleasanterEnvironmentNames.ApiKeyFile}.");
+        }
+
         return new PleasanterOptions
         {
             BaseUrl = baseUrl,
