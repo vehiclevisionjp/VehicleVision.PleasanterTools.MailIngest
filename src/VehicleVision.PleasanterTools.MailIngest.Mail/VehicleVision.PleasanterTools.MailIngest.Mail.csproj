@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\VehicleVision.PleasanterTools.MailIngest.Core\VehicleVision.PleasanterTools.MailIngest.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MIME の構造化パーサー。MIT。MailKit（受信。#64）が伴う版と同じ。Core.Mail（送信部品）は参照しない -->
+    <PackageReference Include="MimeKit" Version="5.0.0" />
+    <!-- IMAP / POP3 の受信。MIT。MimeKit と同じ版。Core.Mail（送信部品）は参照しない -->
+    <PackageReference Include="MailKit" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="VehicleVision.PleasanterTools.MailIngest.Core.Tests" />
+  </ItemGroup>
+
+</Project>
