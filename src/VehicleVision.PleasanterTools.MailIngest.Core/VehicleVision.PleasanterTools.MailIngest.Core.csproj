@@ -2,10 +2,10 @@
 
   <ItemGroup>
     <!-- Pleasanter の Web API クライアント。LGPL・AGPL・商用の 3 層（自社。NOTICE・_documents/アーキテクチャ方針.md） -->
-    <PackageReference Include="VehicleVision.PleasanterTools.DotNetClient" Version="0.7.0" />
+    <PackageReference Include="VehicleVision.PleasanterTools.DotNetClient" Version="0.7.1" />
     <!-- 環境変数の名前（Core.Contracts）と API キーの共通の読み方・UsageException（Core.Cli）。PleasanterEnvironment が使う -->
-    <PackageReference Include="VehicleVision.PleasanterTools.Core.Cli" Version="0.8.0" />
-    <PackageReference Include="VehicleVision.PleasanterTools.Core.Contracts" Version="0.8.0" />
+    <PackageReference Include="VehicleVision.PleasanterTools.Core.Cli" Version="0.9.0" />
+    <PackageReference Include="VehicleVision.PleasanterTools.Core.Contracts" Version="0.9.0" />
     <InternalsVisibleTo Include="VehicleVision.PleasanterTools.MailIngest.Core.Tests" />
   </ItemGroup>
 
