@@ -9,6 +9,7 @@
     <PackageReference Include="MimeKit" Version="5.0.0" />
     <!-- IMAP / POP3 の受信。MIT。MimeKit と同じ版。Core.Mail（送信部品）は参照しない -->
     <PackageReference Include="MailKit" Version="5.0.0" />
+    <PackageReference Include="VehicleVision.PleasanterTools.Core.Cli" Version="0.9.0" />
   </ItemGroup>
 
   <ItemGroup>
